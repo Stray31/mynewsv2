@@ -1,0 +1,46 @@
+### REGISTER
+POST http://localhost:4000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "Lucas",
+  "email": "slicedcarrots01@gmail.com",
+  "password": "mypassword"
+}
+
+###
+
+### LOGIN
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "slicedcarrots01@gmail.com",
+  "password": "mypassword"
+}
+
+### Test email sending
+POST http://localhost:4001/send
+Content-Type: application/json
+
+{
+  "to": "slicedcarrots01@gmail.com",
+  "subject": "Reset Password Test",
+  "text": "This is a test email from the email-service!"
+}
+
+### Forgot Password
+POST http://localhost:4000/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "slicedcarrots01@gmail.com"
+}
+
+### Reset Password
+POST http://localhost:4000/api/auth/reset-password/f410fa8b8a98fa3f68ef1288bfe2f2ce9b465b5deef152642ff33595ab6f70d3
+Content-Type: application/json
+
+{
+  "newPassword": "newpassword123"
+}
